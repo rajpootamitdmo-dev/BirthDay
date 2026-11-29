@@ -23,13 +23,12 @@ const COUPONS = [
 ];
 
 const IMG = {
-  24: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCaGKdAa_xmNOqlpQBb75G1BO1gunDqGwj5cb31smfXwQpV1q_Rf53A-ilseXpAcecNVFSAhkCMABw5YBUGfML64ByaZy_YaaWL3VGcMUhrecq3Dpuvzij4h6iRV-kWU9VhVEeX7nGEJ-zAnd1E9nt6oG_iGOVoxcK7_J7Jksc0PAvf5k9f0Y0K91DsHX_YiwLxm0y12ySoAPQxr8w_c3GO6T3lfPMMZLnmlFaBIbO-ibmWbiJ6hNOq-g',
-  23: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCJzdapD77AobhrcwqOZTOuoZtKGXWOaqwoIwlwO_gcMdGSQY1J5j2k5QxISMV8todWggyWliTjz-IXOP8dVCuJcwt3_5-quk7Z917lYckqV85bXXHW12iKF1e4BkoLULuJtiA1Gl-4hRj459_Mx3sClfxbzsy4psXfSGl4q9qXxpluRn-XPnBK96Y3BXNS6ZbekT5mRU41rdIV2g-FSmW37Oi68T_NOlJ4sIpe4XPBHiHTnOAvkKnB0A',
-  22: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCluBTxIxwb0Pte8-V-fU7mctxWs03iB5koU2viuO82XXAWMHqgX7LiU6CuCygHI0D1oepot4UEJHo8ME5mLyyxxeV0_YqapPcFX-Sj-xrsSj52oRwhBgQa9lrbp2rvc0a-ZqT1KZBTulKl5G7sudx4w4Hk548HFRrK_ZE8f5J-bofV7JQNVp8cQBFaZ4npd1LTFXSc0oHbKP8WT-CPhNlz7lSgkYEc_CpYatj6VVmeQTBSuYxDrYOznA',
-  21: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAncS7n6BHOwjVJn5Jw9S9BFSDkDOs68efz7aghP2K-UDubTKXg8a6X2LeGdqe-uIVM89cfckX-YLlN1kTX7j82sdsuQlLFOksTa6j7ErEvtrEi8080PG6aNj7ln9nHNutkIke0B_2kFeKQx14nEOsv9rEz4ymf4HDZF0i_s-kVrcwquY_jniaR3vHtP_hxzo1Qn-wvkBZGAuaiBSOqvaLSc6nNZ_uCxCHlau19mIRdwpkqUYh_NnSPeg',
-  20: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBefNHjUsI032jqEnbsRYVIA673yvSYai3fFV1cMY2ruelYtsrpmXoCtG1n8TzZBkct4BDU9BSr7TUc_9cezbWY5zkX51DWPfVfAxar3fD3vqKb6EaQnewOTmSqH7GYRdcyOviL3UZjCQ3vAOq5-pvOrLE8Cqo3lJrO-plF2MK9u4fNRSTai1Ccyxi__MKwpfSyaFTp1rKcg8ZhbfPpgtGxs4oNwi6W64kRmmR6erg7GhN8Ots-w9RIXQ',
-  polaroid1:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCbzTs2faegFsKJywY6Ig2hbeyMlQIZVriFp_90DtEjMjir6pI3h4gkX-QUQDXRprGNvA3dNllcEExSK-4g7xrcXYop9uHkjyzKZ1C9TeeeGfXF8uQQVRz1GWwz7_6jYuKCreyYGhcF9aAH9qAL2asnW4b2sx42Uh03EwFXsoI5m2yx1Cnr0FgYogf6uKHPXDhVzWZUIckksyNVCBzrteqPEM1qViLint5SnuZ0GrAoOL7CrXU3EhDyUA',
+  24: '/images/photo-15.jpg',
+  23: '/images/photo-01.jpg',
+  22: '/images/photo-03.jpg',
+  21: '/images/photo-06.jpg',
+  20: '/images/photo-04.jpg',
+  polaroid1: '/images/photo-10.jpg',
 };
 
 export default function App() {
@@ -51,9 +50,9 @@ export default function App() {
 
   // Chapter 6: gallery polaroid swaps
   const [polaroidSrc, setPolaroidSrc] = useState<Record<string, string>>({
-    galleryPolaroid1: IMG.polaroid1,
-    galleryPolaroid2: IMG[20],
-    galleryPolaroid3: IMG[22],
+    galleryPolaroid1: '/images/photo-10.jpg',
+    galleryPolaroid2: '/images/photo-11.jpg',
+    galleryPolaroid3: '/images/photo-05.jpg',
   });
 
   // Chapter 7: goals
@@ -468,7 +467,7 @@ export default function App() {
                   className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-pink-100 flex items-center justify-center cursor-pointer"
                   onClick={() => openPhotoPreview(IMG[24], 'My Favorite Person', 'The smile that lights up my whole world ✨')}
                 >
-                  <img alt="Birthday Girl In Cybercam" className="w-full h-full object-cover object-center" src={IMG[24]} />
+                  <img alt="Birthday Girl In Cybercam" className="w-full h-full object-cover object-[50%_20%]" src={IMG[24]} />
                   <div className="absolute top-2 left-2 flex items-center space-x-1 bg-black/50 px-2 py-0.5 rounded text-[10px] text-pink-300 font-mono">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                     <span>REC [00:24]</span>
@@ -537,7 +536,7 @@ export default function App() {
                   className="relative w-32 h-32 flex-shrink-0 rounded-full overflow-hidden border-4 border-white shadow-md bg-pink-200 cursor-pointer"
                   onClick={() => openPhotoPreview(IMG[23], 'Locked With Love', 'Forever holding onto each other 💕')}
                 >
-                  <img alt="Love Lock Couple" className="w-full h-full object-cover" src={IMG[23]} />
+                  <img alt="Love Lock Couple" className="w-full h-full object-cover object-[50%_20%]" src={IMG[23]} />
                   <div className="absolute inset-0 bg-gradient-to-t from-pink-500/20 to-transparent" />
                 </div>
                 <div className="text-left flex-1 pl-1">
@@ -662,7 +661,7 @@ export default function App() {
                 className="w-full h-40 rounded-2xl overflow-hidden border border-pink-200 shadow-inner relative cursor-pointer"
                 onClick={() => openPhotoPreview(IMG[22], 'Cherished Scrapbook Moments', 'Every laugh, every kiss, every second with you ✨')}
               >
-                <img alt="Scrapbook Memory Collage" className="w-full h-full object-cover object-center" src={IMG[22]} />
+                <img alt="Scrapbook Memory Collage" className="w-full h-full object-cover object-[50%_20%]" src={IMG[22]} />
                 <div className="absolute inset-0 bg-gradient-to-t from-pink-900/40 via-transparent to-transparent" />
                 <div className="absolute bottom-2 left-2 text-white font-hand font-bold text-xs filter drop-shadow">"Making memories with you is my favorite thing to do"</div>
               </div>
@@ -671,7 +670,7 @@ export default function App() {
                 className="w-full h-36 rounded-2xl overflow-hidden border border-pink-200 shadow-md relative mt-2.5 cursor-pointer"
                 onClick={() => openPhotoPreview(IMG[20], 'Sweetest Love Story', 'Forever my girl, my best friend, my soulmate 💕')}
               >
-                <img alt="Bouquet and Couple Polaroids Collage" className="w-full h-full object-cover object-center" src={IMG[20]} />
+                <img alt="Bouquet and Couple Polaroids Collage" className="w-full h-full object-cover object-[50%_20%]" src={IMG[20]} />
                 <div className="washi-tape absolute -top-2 left-5 w-12 h-3.5" />
                 <div className="washi-tape absolute -bottom-2 right-5 w-12 h-3.5" />
               </div>
@@ -723,7 +722,7 @@ export default function App() {
               <div className="w-full flex items-center justify-between px-3 py-1.5 bg-white/80 rounded-2xl border border-pink-200 shadow-sm mb-2 cursor-pointer group" onClick={openEnvelopeModal}>
                 <div className="flex items-center space-x-2">
                   <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-pink-300 shadow flex-shrink-0 bg-pink-100">
-                    <img alt="Party Hat Kitty Delivery" className="w-full h-full object-cover object-left" src={IMG[21]} />
+                    <img alt="Party Hat Kitty Delivery" className="w-full h-full object-cover object-[50%_20%]" src={IMG[21]} />
                   </div>
                   <div className="text-left">
                     <div className="text-xs font-hand font-bold text-pink-700">Special Delivery! 🐾</div>
@@ -785,7 +784,7 @@ export default function App() {
               <h2 className="text-xl font-fun font-bold text-pink-600 uppercase tracking-tight">✦ Make a Birthday Wish! ✦</h2>
               <p className="text-[11px] font-hand text-stone-600 mb-2 font-bold">Tap candle flame or button below to blow it out!</p>
               <div className="relative w-full max-w-[260px] aspect-[4/3] rounded-2xl overflow-hidden border-2 border-pink-300 shadow-md bg-pink-100 flex items-center justify-center">
-                <img alt="Vintage Lambeth Heart Cake" className="w-full h-full object-cover object-bottom" src={IMG[20]} />
+                <img alt="Vintage Lambeth Heart Cake" className="w-full h-full object-cover object-[50%_20%]" src={IMG[20]} />
                 <div className="absolute inset-0 bg-gradient-to-t from-pink-950/30 via-transparent to-transparent" />
                 <div className="absolute bottom-16 flex flex-col items-center cursor-pointer group" onClick={blowOutCandle}>
                   <div className={`text-3xl transition-all duration-300 ${candleBlown ? 'flame-blown' : 'flame-anim'}`}>🔥</div>
@@ -867,11 +866,18 @@ export default function App() {
                 <div className="w-full h-3 film-sprocket mb-2 rounded-xs" />
                 <div className="flex space-x-3 overflow-x-auto pb-1.5 custom-scrollbar px-1">
                   {[
-                    [IMG[24], 'Golden hour magic ✨', 'Golden Hour Glow ✨', 'Looking at you is my favorite pastime in the whole universe.', '01A'],
-                    [IMG[20], 'Sunset & You 🌅', 'Sunset & You 🌅', 'Wrapped in your arms with the sky on fire. Pure perfection.', '02A'],
-                    [IMG[23], 'Night full of stars 🌟', 'Special Night Out 💖', 'All dressed up, heart beating fast, and falling more in love.', '03A'],
-                    [IMG[22], 'Candid laughs 🥰', 'Candid Laughs 🥰', 'You always capture the goofiest, purest moments of my life.', '04A'],
-                    [IMG[21], 'Party Kitty Vibes 🐾', 'Party Kitty Vibes 🐱', 'Birthday wishes and celebratory hugs wrapped in love.', '05A'],
+                    ['/images/photo-15.jpg', 'Pink saree glow ✨', 'Pink Saree Glow ✨', 'Looking at you is my favorite pastime in the whole universe.', '01A'],
+                    ['/images/photo-04.jpg', 'Dandiya & You 🌅', 'Dandiya & You 🌅', 'Wrapped in your arms, smiling like nothing else matters.', '02A'],
+                    ['/images/photo-01.jpg', 'Special night out 🌟', 'Special Night Out 💖', 'All dressed up, heart beating fast, and falling more in love.', '03A'],
+                    ['/images/photo-05.jpg', 'Candid laughs 🥰', 'Candid Laughs 🥰', 'You always capture the goofiest, purest moments of my life.', '04A'],
+                    ['/images/photo-08.jpg', 'Party Kitty Vibes 🐾', 'Party Kitty Vibes 🐱', 'Birthday wishes and celebratory hugs wrapped in love.', '05A'],
+                    ['/images/photo-09.jpg', 'Rose & Smile 🌹', 'Rose & Smile 🌹', 'Pretty in maroon with a red rose — my favorite view.', '06A'],
+                    ['/images/photo-12.jpg', '11 bje hi bol deti hu 😁', 'Sweetest Message 😁', 'Counting down every minute just to wish you first.', '07A'],
+                    ['/images/photo-14.jpg', 'Night walk together 🌙', 'Night Walk Together 🌙', 'Even an ordinary evening walk feels magical with you.', '08A'],
+                    ['/images/photo-16.jpg', 'Late night selfie 💫', 'Late Night Selfie 💫', 'Just us, cool breeze, and endless smiles.', '09A'],
+                    ['/images/photo-17.jpg', 'Mirror cutie 📸', 'Mirror Cutie 📸', 'Always effortlessly cute in every single frame.', '10A'],
+                    ['/images/photo-13.jpg', 'White kurta grace 🤍', 'White Kurta Grace 🤍', 'Softest smile that makes my whole day brighter.', '11A'],
+                    ['/images/photo-02.jpg', 'Shy Dandiya moment 🙈', 'Shy Dandiya Moment 🙈', 'Covering my eyes because you looked way too gorgeous.', '12A'],
                   ].map(([src, label, title, note, tag]) => (
                     <div
                       key={tag as string}
@@ -879,7 +885,7 @@ export default function App() {
                       onClick={() => openPhotoPreview(src as string, title as string, note as string)}
                     >
                       <div className="w-full aspect-[4/3] rounded overflow-hidden relative">
-                        <img alt={label as string} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src={src as string} />
+                        <img alt={label as string} className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300" src={src as string} />
                         <div className="absolute bottom-1 right-1 bg-black/60 text-[8px] font-mono text-yellow-300 px-1 rounded">{tag}</div>
                       </div>
                       <div className="text-[9px] font-hand text-pink-200 text-center mt-1 truncate">{label}</div>
@@ -946,7 +952,7 @@ export default function App() {
                     <span>🔎 View HD</span>
                   </div>
                   <div className="w-full h-44 rounded-xl overflow-hidden bg-pink-100 relative mt-1 border border-pink-100">
-                    <img alt={p.title} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" src={polaroidSrc[p.id]} />
+                    <img alt={p.title} className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300" src={polaroidSrc[p.id]} />
                     <div className={`absolute ${p.memPos} bg-black/50 text-white font-mono text-[9px] px-1.5 py-0.5 rounded`}>{p.memTag}</div>
                     <div className={`absolute ${p.stickerPos} text-lg filter drop-shadow`}>{p.sticker}</div>
                   </div>
@@ -1041,7 +1047,7 @@ export default function App() {
                     className="relative w-20 h-20 rounded-xl overflow-hidden border border-pink-200 shadow-inner flex-shrink-0 bg-pink-100 cursor-pointer"
                     onClick={() => openPhotoPreview(g.img, g.previewTitle, g.previewNote)}
                   >
-                    <img alt={g.label} className="w-full h-full object-cover" src={g.img} />
+                    <img alt={g.label} className="w-full h-full object-cover object-[50%_20%]" src={g.img} />
                     <span className="absolute bottom-1 right-1 text-xs">{g.sticker}</span>
                   </div>
                   <div className="flex-1 text-left">
@@ -1162,7 +1168,7 @@ export default function App() {
                 onClick={() => openPhotoPreview(IMG[20], 'Forever Us 💕', 'My best friend, my rock, my favorite human.')}
               >
                 <div className="washi-tape absolute -top-2 left-6 w-12 h-3.5" />
-                <img alt="Sweet Couple Kiss" className="w-full h-28 object-cover rounded-sm" src={IMG[20]} />
+                <img alt="Sweet Couple Kiss" className="w-full h-28 object-cover object-[50%_20%] rounded-sm" src={IMG[20]} />
                 <div className="text-[10px] font-hand text-pink-700 text-center mt-1 font-bold">Forever us 💖</div>
               </div>
               <div className="flex flex-col items-center justify-center space-y-2 pr-2">
@@ -1180,7 +1186,7 @@ export default function App() {
 
             <article className="font-hand text-lg text-stone-800 leading-snug space-y-3 border-t border-pink-200/80 pt-3.5 my-1">
               <p className="font-bold text-pink-900 text-xl leading-tight">Happy Birthday to the most special person in my life.</p>
-              <p>You are not just my boyfriend, but also my best friend, my biggest supporter, and the person who makes my days brighter.</p>
+              <p>You are not just my girlfriend, but also my best friend, my biggest supporter, and the person who makes my days brighter.</p>
               <p>I love that we've grown up together and I also love that we'll continue to grow up together.</p>
               <p>I don't think I say this enough, but I feel incredibly lucky to have you in my life. Out of everyone, somehow I got you and that still surprises me in the best way.</p>
               <p className="font-bold text-pink-800 text-lg">The way you care, the way you listen, the way you stay... it means more to me than I can ever properly explain. Happy Birthday my love! 🎂💖</p>
@@ -1218,7 +1224,7 @@ export default function App() {
             </button>
             <div className="washi-tape absolute -top-3 left-10 w-16 h-4" />
             <div className="w-full max-h-[300px] aspect-[4/3] rounded-2xl overflow-hidden shadow-inner border border-pink-100 bg-pink-50 flex items-center justify-center my-1 relative">
-              <img alt="Romantic Preview" className="w-full h-full object-cover" src={lightbox.src} />
+              <img alt="Romantic Preview" className="w-full h-full object-contain" src={lightbox.src} />
               <div className="absolute top-2 right-2 bg-pink-500/80 text-white text-[10px] font-hand font-bold px-2 py-0.5 rounded-full">✦ Our Memory</div>
             </div>
             <div className="w-full text-left mt-2">
