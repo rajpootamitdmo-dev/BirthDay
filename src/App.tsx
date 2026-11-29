@@ -14,6 +14,7 @@ const CHAPTERS: ChapterMeta[] = [
 
 const CORRECT_CODE = '1432';
 const ALT_CODE = '1024';
+const SONG_EMBED_URL = 'https://www.youtube-nocookie.com/embed/Grr0FlC8SQA?rel=0';
 
 const COUPONS = [
   { id: 'couponCard1', title: 'One Big Warm Bear Hug', emoji: '🧸' },
@@ -69,11 +70,10 @@ export default function App() {
     note: string;
   } | null>(null);
 
-  // Music
-  const [musicOn, setMusicOn] = useState(false);
+  // Song player
+  const [songPlayerOpen, setSongPlayerOpen] = useState(false);
 
   const audioRef = useRef<AudioContext | null>(null);
-  const chimeRef = useRef<number | null>(null);
   const noBtnTransform = useRef('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const swapTargetRef = useRef<string | null>(null);
@@ -100,24 +100,6 @@ export default function App() {
       // ignore
     }
   }, []);
-
-  useEffect(() => {
-    if (musicOn) {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 880.0];
-      let idx = 0;
-      playNote(notes[0], 0.6);
-      chimeRef.current = window.setInterval(() => {
-        idx = (idx + 1) % notes.length;
-        playNote(notes[idx], 0.6);
-        spawnHearts(window.innerWidth - 35, 45);
-      }, 2400);
-    } else if (chimeRef.current) {
-      clearInterval(chimeRef.current);
-    }
-    return () => {
-      if (chimeRef.current) clearInterval(chimeRef.current);
-    };
-  }, [musicOn, playNote]);
 
   // ---------- FX ----------
   const spawnHearts = useCallback((x: number, y: number) => {
@@ -418,15 +400,31 @@ export default function App() {
             </div>
             <button
               className={`flex items-center justify-center w-7 h-7 rounded-full border border-pink-300 text-pink-700 text-xs shadow-sm active:scale-90 transition-transform ${
-                musicOn ? 'bg-pink-300 animate-pulse' : 'bg-pink-100 hover:bg-pink-200'
+                songPlayerOpen ? 'bg-pink-300' : 'bg-pink-100 hover:bg-pink-200'
               }`}
-              onClick={() => setMusicOn((v) => !v)}
-              title="Toggle gentle romantic sound chords"
+              onClick={() => setSongPlayerOpen((open) => !open)}
+              aria-label={songPlayerOpen ? 'Close song player' : 'Open Kalank Title Track player'}
+              aria-expanded={songPlayerOpen}
+              aria-controls="birthday-song-player"
+              title="Open Kalank Title Track"
             >
-              <span>{musicOn ? '💖' : '🎵'}</span>
+              <span>{songPlayerOpen ? '✕' : '🎵'}</span>
             </button>
           </div>
         </div>
+        {songPlayerOpen && (
+          <div id="birthday-song-player" className="mt-2 p-2.5 bg-white/95 rounded-2xl shadow-lg border border-pink-200">
+            <p className="mb-1.5 text-center text-xs font-fun font-bold text-pink-700">A song for you 💖</p>
+            <iframe
+              className="w-full aspect-video rounded-xl"
+              src={SONG_EMBED_URL}
+              title="Kalank Title Track on YouTube"
+              allow="encrypted-media; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        )}
         <div className="flex justify-between items-center px-4 mt-1 text-[10px] font-hand text-pink-500 font-bold opacity-80">
           <span className={currentChapter === 1 ? 'invisible' : ''}>« swipe right</span>
           <span className="tracking-wider">swipe left / right to turn pages</span>
