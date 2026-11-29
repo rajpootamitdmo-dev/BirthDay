@@ -15,6 +15,7 @@ const CHAPTERS: ChapterMeta[] = [
 const CORRECT_CODE = '1432';
 const ALT_CODE = '1024';
 const SONG_EMBED_URL = 'https://www.youtube-nocookie.com/embed/Grr0FlC8SQA?rel=0';
+const photoUrl = (fileName: string) => `${import.meta.env.BASE_URL}images/${fileName}`;
 
 const COUPONS = [
   { id: 'couponCard1', title: 'One Big Warm Bear Hug', emoji: '🧸' },
@@ -24,12 +25,12 @@ const COUPONS = [
 ];
 
 const IMG = {
-  24: '/images/photo-15.jpg',
-  23: '/images/photo-01.jpg',
-  22: '/images/photo-03.jpg',
-  21: '/images/photo-06.jpg',
-  20: '/images/photo-04.jpg',
-  polaroid1: '/images/photo-10.jpg',
+  24: photoUrl('photo-15.jpg'),
+  23: photoUrl('photo-01.jpg'),
+  22: photoUrl('photo-03.jpg'),
+  21: photoUrl('photo-06.jpg'),
+  20: photoUrl('photo-04.jpg'),
+  polaroid1: photoUrl('photo-10.jpg'),
 };
 
 export default function App() {
@@ -51,9 +52,9 @@ export default function App() {
 
   // Chapter 6: gallery polaroid swaps
   const [polaroidSrc, setPolaroidSrc] = useState<Record<string, string>>({
-    galleryPolaroid1: '/images/photo-10.jpg',
-    galleryPolaroid2: '/images/photo-11.jpg',
-    galleryPolaroid3: '/images/photo-05.jpg',
+    galleryPolaroid1: photoUrl('photo-10.jpg'),
+    galleryPolaroid2: photoUrl('photo-11.jpg'),
+    galleryPolaroid3: photoUrl('photo-05.jpg'),
   });
 
   // Chapter 7: goals
@@ -864,18 +865,18 @@ export default function App() {
                 <div className="w-full h-3 film-sprocket mb-2 rounded-xs" />
                 <div className="flex space-x-3 overflow-x-auto pb-1.5 custom-scrollbar px-1">
                   {[
-                    ['/images/photo-15.jpg', 'Pink saree glow ✨', 'Pink Saree Glow ✨', 'Looking at you is my favorite pastime in the whole universe.', '01A'],
-                    ['/images/photo-04.jpg', 'Dandiya & You 🌅', 'Dandiya & You 🌅', 'Wrapped in your arms, smiling like nothing else matters.', '02A'],
-                    ['/images/photo-01.jpg', 'Special night out 🌟', 'Special Night Out 💖', 'All dressed up, heart beating fast, and falling more in love.', '03A'],
-                    ['/images/photo-05.jpg', 'Candid laughs 🥰', 'Candid Laughs 🥰', 'You always capture the goofiest, purest moments of my life.', '04A'],
-                    ['/images/photo-08.jpg', 'Party Kitty Vibes 🐾', 'Party Kitty Vibes 🐱', 'Birthday wishes and celebratory hugs wrapped in love.', '05A'],
-                    ['/images/photo-09.jpg', 'Rose & Smile 🌹', 'Rose & Smile 🌹', 'Pretty in maroon with a red rose — my favorite view.', '06A'],
-                    ['/images/photo-12.jpg', '11 bje hi bol deti hu 😁', 'Sweetest Message 😁', 'Counting down every minute just to wish you first.', '07A'],
-                    ['/images/photo-14.jpg', 'Night walk together 🌙', 'Night Walk Together 🌙', 'Even an ordinary evening walk feels magical with you.', '08A'],
-                    ['/images/photo-16.jpg', 'Late night selfie 💫', 'Late Night Selfie 💫', 'Just us, cool breeze, and endless smiles.', '09A'],
-                    ['/images/photo-17.jpg', 'Mirror cutie 📸', 'Mirror Cutie 📸', 'Always effortlessly cute in every single frame.', '10A'],
-                    ['/images/photo-13.jpg', 'White kurta grace 🤍', 'White Kurta Grace 🤍', 'Softest smile that makes my whole day brighter.', '11A'],
-                    ['/images/photo-02.jpg', 'Shy Dandiya moment 🙈', 'Shy Dandiya Moment 🙈', 'Covering my eyes because you looked way too gorgeous.', '12A'],
+                    [photoUrl('photo-15.jpg'), 'Pink saree glow ✨', 'Pink Saree Glow ✨', 'Looking at you is my favorite pastime in the whole universe.', '01A'],
+                    [photoUrl('photo-04.jpg'), 'Dandiya & You 🌅', 'Dandiya & You 🌅', 'Wrapped in your arms, smiling like nothing else matters.', '02A'],
+                    [photoUrl('photo-01.jpg'), 'Special night out 🌟', 'Special Night Out 💖', 'All dressed up, heart beating fast, and falling more in love.', '03A'],
+                    [photoUrl('photo-05.jpg'), 'Candid laughs 🥰', 'Candid Laughs 🥰', 'You always capture the goofiest, purest moments of my life.', '04A'],
+                    [photoUrl('photo-08.jpg'), 'Party Kitty Vibes 🐾', 'Party Kitty Vibes 🐱', 'Birthday wishes and celebratory hugs wrapped in love.', '05A'],
+                    [photoUrl('photo-09.jpg'), 'Rose & Smile 🌹', 'Rose & Smile 🌹', 'Pretty in maroon with a red rose — my favorite view.', '06A'],
+                    [photoUrl('photo-12.jpg'), '11 bje hi bol deti hu 😁', 'Sweetest Message 😁', 'Counting down every minute just to wish you first.', '07A'],
+                    [photoUrl('photo-14.jpg'), 'Night walk together 🌙', 'Night Walk Together 🌙', 'Even an ordinary evening walk feels magical with you.', '08A'],
+                    [photoUrl('photo-16.jpg'), 'Late night selfie 💫', 'Late Night Selfie 💫', 'Just us, cool breeze, and endless smiles.', '09A'],
+                    [photoUrl('photo-17.jpg'), 'Mirror cutie 📸', 'Mirror Cutie 📸', 'Always effortlessly cute in every single frame.', '10A'],
+                    [photoUrl('photo-13.jpg'), 'White kurta grace 🤍', 'White Kurta Grace 🤍', 'Softest smile that makes my whole day brighter.', '11A'],
+                    [photoUrl('photo-02.jpg'), 'Shy Dandiya moment 🙈', 'Shy Dandiya Moment 🙈', 'Covering my eyes because you looked way too gorgeous.', '12A'],
                   ].map(([src, label, title, note, tag]) => (
                     <div
                       key={tag as string}
