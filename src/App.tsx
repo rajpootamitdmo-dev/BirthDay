@@ -82,7 +82,7 @@ export default function App() {
 
   // ---------- Background Music ----------
   useEffect(() => {
-    const bgAudio = new Audio('/audio/love.mp3');
+    const bgAudio = new Audio(`${import.meta.env.BASE_URL}audio/love.mp3`);
     bgAudio.loop = true;
     bgAudio.volume = 0.55;
     bgMusicRef.current = bgAudio;
