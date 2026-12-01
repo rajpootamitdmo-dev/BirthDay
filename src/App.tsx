@@ -75,9 +75,49 @@ export default function App() {
   const [songPlayerOpen, setSongPlayerOpen] = useState(false);
 
   const audioRef = useRef<AudioContext | null>(null);
+  const bgMusicRef = useRef<HTMLAudioElement | null>(null);
   const noBtnTransform = useRef('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const swapTargetRef = useRef<string | null>(null);
+
+  // ---------- Background Music ----------
+  useEffect(() => {
+    const bgAudio = new Audio('/audio/love.mp3');
+    bgAudio.loop = true;
+    bgAudio.volume = 0.55;
+    bgMusicRef.current = bgAudio;
+
+    const removeGestureListeners = () => {
+      window.removeEventListener('pointerdown', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('click', tryPlay);
+      window.removeEventListener('keydown', tryPlay);
+    };
+
+    const tryPlay = () => {
+      bgAudio
+        .play()
+        .then(() => {
+          removeGestureListeners();
+        })
+        .catch(() => {
+          // Wait for next user interaction if autoplay is blocked
+        });
+    };
+
+    tryPlay();
+    window.addEventListener('pointerdown', tryPlay, { passive: true });
+    window.addEventListener('touchstart', tryPlay, { passive: true });
+    window.addEventListener('click', tryPlay, { passive: true });
+    window.addEventListener('keydown', tryPlay);
+
+    return () => {
+      removeGestureListeners();
+      bgAudio.pause();
+      bgAudio.src = '';
+      bgMusicRef.current = null;
+    };
+  }, []);
 
   // ---------- Audio ----------
   const playNote = useCallback((freq: number, duration = 0.5) => {
@@ -631,8 +671,8 @@ export default function App() {
                   ['P', 'bg-purple-400 text-white', '-2deg'],
                   ['P', 'bg-rose-400 text-white', '4deg'],
                   ['Y', 'bg-blue-400 text-white', '-3deg'],
-                ].map(([ch, cls, rot]) => (
-                  <span key={ch} className={`cutout-char ${cls}`} style={{ ['--rot' as string]: rot }}>
+                ].map(([ch, cls, rot], idx) => (
+                  <span key={`${ch}-${idx}`} className={`cutout-char ${cls}`} style={{ ['--rot' as string]: rot }}>
                     {ch}
                   </span>
                 ))}
